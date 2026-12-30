@@ -1,57 +1,20 @@
-name: Bug Report / بلاغ خطأ
-description: Report a reproducible bug or unexpected behavior.
+name: Bug / خطأ
+description: شي ما يشتغل أو طلع خطأ.
 title: "[Bug]: "
 labels: ["bug"]
 body:
-  - type: markdown
-    attributes:
-      value: |
-        Thank you for reporting a bug. **Never include secrets, tokens, `.env` contents, or personal data.**
-        شكرًا للإبلاغ عن الخطأ. **لا تُدرج أي أسرار أو توكنات أو محتوى ملفات `.env` أو بيانات شخصية.**
-
   - type: textarea
-    id: summary
+    id: what
     attributes:
-      label: Description / وصف المشكلة
-      description: Clear and concise summary of what went wrong.
-      placeholder: What happened?
+      label: وش صار؟
+      placeholder: وصف سريع للمشكلة
     validations:
       required: true
 
   - type: textarea
-    id: steps
+    id: repro
     attributes:
-      label: Steps to Reproduce / خطوات إعادة الإنتاج
-      description: Minimal steps needed to reproduce the issue.
-      placeholder: |
-        1. Run '...'
-        2. Send '...'
-        3. Observe error '...'
-    validations:
-      required: true
-
-  - type: textarea
-    id: expected
-    attributes:
-      label: Expected vs Actual Behavior / السلوك المتوقع مقابل الفعلي
-      placeholder: Expected X, but got Y.
-    validations:
-      required: true
-
-  - type: textarea
-    id: logs
-    attributes:
-      label: Redacted Logs or Screenshots / سجلات منقّحة أو لقطات شاشة
-      description: Remove any tokens, keys, or private identifiers before pasting.
-      render: text
-    validations:
-      required: false
-
-  - type: input
-    id: environment
-    attributes:
-      label: Environment / البيئة
-      description: OS, runtime version, browser, commit SHA, etc.
-      placeholder: e.g., Node 22 / Linux / main@abc1234
+      label: كيف نعيده؟
+      placeholder: الخطوات أو اللوق (بدون توكنات أو مفاتيح)
     validations:
       required: false
