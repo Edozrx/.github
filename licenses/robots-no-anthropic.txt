@@ -1,0 +1,22 @@
+# robots.txt snippet for Edozrx websites / docs hosted outside GitHub
+# Blocks Anthropic's active crawlers (and legacy tokens as fallback).
+# Note: GitHub controls github.com/robots.txt; for GitHub repos, use Private visibility.
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: Claude-SearchBot
+Disallow: /
+
+User-agent: Claude-User
+Disallow: /
+
+User-agent: Claude-Code
+Disallow: /
+
+# Legacy / deprecated tokens
+User-agent: anthropic-ai
+Disallow: /
+
+User-agent: Claude-Web
+Disallow: /
