@@ -1,0 +1,40 @@
+name: Security Baseline
+
+on:
+  push:
+    branches: [$default-branch]
+  pull_request:
+    branches: [$default-branch]
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check for accidentally committed sensitive files
+        run: |
+          set -euo pipefail
+          FOUND=$(git ls-files | grep -E '(^|/)(\.env(\..+)?|.*\.(pem|key|p12|pfx))$' | grep -vE '\.env\.(example|sample|template)$' || true)
+          if [ -n "$FOUND" ]; then
+            echo "Sensitive file(s) tracked in git:"
+            echo "$FOUND"
+            exit 1
+          fi
+
+      - name: Run npm audit (when package-lock.json is present)
+        if: hashFiles('package-lock.json') != ''
+        run: npm audit --audit-level=high

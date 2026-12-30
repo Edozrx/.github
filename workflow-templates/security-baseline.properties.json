@@ -1,0 +1,7 @@
+{
+  "name": "Edozrx Security Baseline",
+  "description": "Least-privilege check for tracked sensitive files and npm high-severity advisories.",
+  "iconName": "octicon shield",
+  "categories": ["Security"],
+  "filePatterns": ["package-lock\\.json$", ".*"]
+}

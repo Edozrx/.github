@@ -1,0 +1,7 @@
+{
+  "name": "Edozrx Node.js CI",
+  "description": "Least-privilege Node.js CI workflow (npm ci, lint, test, build).",
+  "iconName": "octicon gear",
+  "categories": ["JavaScript", "Continuous Integration"],
+  "filePatterns": ["package\\.json$", "package-lock\\.json$"]
+}

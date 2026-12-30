@@ -1,0 +1,38 @@
+name: Feature Request / طلب ميزة
+description: Suggest a new feature, enhancement, or improvement.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or Goal / المشكلة أو الهدف
+      description: What problem does this solve or what goal does it support?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution / الحل المقترح
+      description: Describe how you envision this working.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives Considered / البدائل التي تم التفكير فيها
+      description: Any alternative approaches or trade-offs.
+    validations:
+      required: false
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance Criteria / معايير القبول
+      placeholder: |
+        - [ ] Criterion 1
+        - [ ] Criterion 2
+    validations:
+      required: false
